@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een paar vragen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papier: #F1EADB; --kaart: #FAF6EC; --blauw: #2337A8; --navy: #1A1F5C; --roze: #FF4FA8;
+    --lichtroze: #FFE3F1; --geel: #FFD23F; --gedempt: #3F4F96;
+    --titel: "Rubik Mono One", "Arial Black", sans-serif; --tekst: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--papier);
+    background-image: radial-gradient(rgba(35,55,168,.18) 0.8px, transparent 1px);
+    background-size: 7px 7px;
+    color: var(--blauw); font: 18px/1.5 var(--tekst);
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 22px 16px 80px; position: relative; }
+  .zon {
+    position: absolute; right: -30px; top: -40px; width: 170px; height: 170px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--geel) 2.6px, transparent 2.8px) 0 0 / 9px 9px;
+    -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%);
+  }
+  h1, h2 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; margin: 0; line-height: 1.15; position: relative; }
+  h1 { font-size: 30px; text-shadow: 3px 3px 0 var(--roze); }
+  h2 { font-size: 20px; }
+  .sub { font-size: 16px; color: var(--gedempt); margin: 2px 0 0; }
+  .kaart {
+    background: var(--kaart); border: 3px solid var(--blauw); padding: 18px 16px; margin: 18px 6px 0 0;
+    box-shadow: 6px 6px 0 var(--roze); position: relative;
+  }
+  .kop { margin: -18px -16px 14px; padding: 14px 16px; background: var(--fase, var(--blauw)); color: var(--kop-ink, var(--kaart)); position: relative; overflow: hidden; }
+  .kop::after {
+    content: ""; position: absolute; inset: 0 0 0 65%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,.22) 2px, transparent 2.3px) 0 0 / 8px 8px;
+  }
+  .kop h2 { color: inherit; }
+  .kop .sub { color: inherit; opacity: .9; }
+  p { margin: 0 0 12px; }
+  .vraag { font-weight: 700; margin: 18px 0 2px; color: var(--navy); }
+  .opt { font-size: 16px; color: var(--gedempt); font-style: italic; margin: 0 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: 700 16px var(--tekst); min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--blauw); background: transparent; color: var(--blauw);
+  }
+  .chip[aria-pressed="true"] { background: var(--blauw); color: var(--kaart); }
+  .punt { border-top: 2px dotted rgba(35,55,168,.35); padding: 12px 0 4px; }
+  .punt:first-of-type { border-top: 0; }
+  .punt .tekst { margin: 0 0 8px; color: var(--navy); }
+  .punt .chip { min-height: 44px; padding: 0 12px; font-size: 15px; }
+  textarea {
+    width: 100%; min-height: 96px; font: 17px/1.45 var(--tekst); color: var(--navy); background: #fff;
+    border: 2px solid var(--blauw); border-radius: 0; padding: 10px 12px; resize: vertical;
+  }
+  textarea:focus, .chip:focus-visible, .knop:focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
+  .knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; }
+  .knop {
+    font: 700 17px var(--tekst); min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+    border: 2px solid var(--blauw); background: transparent; color: var(--blauw);
+  }
+  .knop.hoofd { background: var(--blauw); color: var(--kaart); box-shadow: 4px 4px 0 var(--roze); }
+  .knop:disabled { opacity: .5; cursor: default; }
+  .namen { display: grid; gap: 12px; margin-top: 8px; }
+  .naam { font: 400 22px var(--titel); text-transform: uppercase; min-height: 64px; cursor: pointer; border: 3px solid var(--blauw); background: var(--kaart); color: var(--blauw); box-shadow: 5px 5px 0 var(--roze); }
+  .voortgang { height: 10px; background: var(--kaart); border: 2px solid var(--blauw); margin: 14px 6px 0 0; }
+  .voortgang i { display: block; height: 100%; background: var(--roze); width: 0; transition: width .3s; }
+  .stap { font-size: 16px; color: var(--gedempt); margin-top: 6px; }
+  .nota { background: var(--lichtroze); border-left: 4px solid var(--roze); padding: 10px 12px; font-size: 16px; color: var(--navy); }
+  .fout { color: #B00045; font-weight: 700; }
+  .klein { font-size: 16px; color: var(--gedempt); }
+  .datum { display: inline-block; background: var(--kaart); padding: 0 6px; margin-top: 6px; color: var(--navy); font-size: 16px; }
+  [tabindex="-1"]:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) { .voortgang i { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="zon" aria-hidden="true"></div>
+  <h1>Een paar vragen</h1>
+  <div id="app"></div>
+</main>
+
+<script>window.VRAGENLIJST_API = 'https://script.google.com/macros/s/AKfycby4nVHJ7QrWiakw15MlyD9GaMi3EZhDWoxPzEhj6nPEfpG8qrLAB0vOa0eSe6UsyLCc/exec';</script>
+<script id="vragen-data" type="application/json">{"namen":["Lesley","Amber","Mira"],"tieners":["Amber","Mira"],"inleiding":{"volwassen":"Ik wil er beter voor je zijn op de dagen dat het minder gaat, en ook weten wanneer je net energie hebt. Daarom deze vragenlijst. Vul in wat je wil, laat leeg wat je niet wil delen. Je antwoorden zijn enkel voor mij.","tiener":"Ik wil je beter begrijpen en je beter helpen op de dagen dat het minder gaat, zonder dat je het telkens moet uitleggen. Vul in wat je wil, sla over wat je niet wil. Er zijn geen foute antwoorden en je antwoorden zijn enkel voor mij."},"toon":{"volwassen":{"optioneel":"Optioneel","rasterUitleg":"Wat ik dan kan doen. Duid per punt aan wat voor jou klopt.","versturen":"Verstuur je antwoorden","bedankt":"Dank je wel. Je mag dit altijd opnieuw invullen als er iets verandert."},"tiener":{"optioneel":"Mag je overslaan","rasterUitleg":"Wat ik dan kan doen. Tik per punt aan wat jij ervan vindt.","versturen":"Verstuur","bedankt":"Dank je wel. Je mag dit altijd opnieuw invullen als er iets verandert."}},"herkenOpties":["ja, vaak","soms","nee","weet ik niet"],"rasterOpties":["helpt","soms","liever niet","maakt niet uit"],"fasen":[{"key":"men","titel":"Menstruatie","beschrijving":"De dagen dat je bloedt. Vaak minder energie, sneller moe of koud, soms buikpijn, en meer nood aan rust en tijd voor jezelf.","punten":["Een warmwaterkruik of kersenpitkussen klaarleggen","Warm en eenvoudig koken (soep, stoofpot, rijst), weinig rauw en ijskoud","Taken en ritjes overnemen zonder dat je erom moet vragen","Plannen licht houden en je ruimte geven om je terug te trekken","Pijnstillers, maandverband en tampons in huis houden","Vragen wat helpt, in plaats van te raden"]},{"key":"fol","titel":"Na de menstruatie","sub":"folliculaire fase","beschrijving":"De week na het bloeden. De energie komt terug, vaak meer zin in plannen, mensen en nieuwe dingen.","punten":["Samen iets plannen of ondernemen","Voedzaam koken","Meegaan in je energie, zonder je agenda vol te plannen","Moeilijkere gesprekken liever in deze dagen houden"]},{"key":"ov","titel":"Rond de eisprong","sub":"ovulatie","beschrijving":"Een paar dagen rond het midden van je cyclus. Vaak het meeste energie en zin in contact; soms een korte pijn opzij in je buik.","punten":["Samen iets doen, bewegen, op stap gaan","Ruimte geven aan je ideeën en initiatieven","Bij pijn: warmte en even rust","Niet alles vol plannen"]},{"key":"lut","titel":"De tweede helft","sub":"luteale fase","beschrijving":"De week of twee na de eisprong. Vaak rustiger, gerichter, meer zin om dingen af te werken; sommigen worden sneller moe of krijgen meer honger.","punten":["Voorspelbaar zijn: weinig onverwachte plannen, duidelijke afspraken","Samen wandelen of bewegen","Warm en regelmatig eten, minder suiker en vette kost","Alvast rekening houden met de dagen voor je menstruatie"]},{"key":"pms","titel":"De dagen voor je menstruatie","sub":"premenstrueel","beschrijving":"De laatste dagen voor het bloeden. Sommigen voelen zich dan prikkelbaar, gevoelig, opgeblazen of moe, of hebben minder geduld met lawaai en drukte.","punten":["Spanning niet persoonlijk nemen en geen discussies of beslissingen forceren","Voorspelbaar zijn: weinig onverwachte plannen, duidelijke afspraken","Samen wandelen of bewegen","Warm en regelmatig eten","Iets lekkers in huis halen","Luisteren en geruststellen, zonder meteen oplossingen aan te reiken"]}],"inHuis":{"titel":"Wat heb je graag in huis?","uitleg":"Zo kan ik op tijd zorgen dat er genoeg is, zonder dat je het moet vragen.","gebruikVraag":"Wat gebruik je het liefst? Je mag er meer kiezen.","gebruikOpties":["maandverband","inlegkruisjes","tampons","menstruatiecup","menstruatieondergoed","iets anders"],"merkVraag":"Welk merk of welke soort (bv. dikte, maat, met of zonder vleugels)?","andersVraag":"Wat heb je dan nog graag in huis (bv. pijnstillers, een warmtekussen, iets lekkers)?"},"open":{"helpt":"Wat helpt je dan echt?","nietDoen":"Wat moet ik dan zeker niet doen of zeggen?"},"breed":[{"key":"rotdag","vraag":"Hoe merk ik het best dat je een rotdag hebt?","kop":"Rotdag merken"},{"key":"vragen","vraag":"Mag ik ernaar vragen? Zo ja, hoe of met welke woorden? Zo nee, wat doe ik dan beter?","kop":"Ernaar vragen"},{"key":"liefste","vraag":"Wat is het liefste dat ik voor je kan doen als het niet goed gaat?","kop":"Liefste als het niet goed gaat"},{"key":"algemeen","vraag":"Wat helpt je in het algemeen om je beter te voelen (eten, warmte, beweging, alleen zijn, gezelschap, iets anders)?","kop":"Helpt in het algemeen"},{"key":"werktNiet","vraag":"Wat werkt bij jou helemaal niet, ook al bedoel ik het goed?","kop":"Werkt niet"},{"key":"nietBijhouden","vraag":"Wat wil je dat ik níet bijhoud of niet weet?","kop":"Niet bijhouden"},{"key":"nogTeWeten","vraag":"Is er iets dat ik nog niet gevraagd heb maar wel zou moeten weten?","kop":"Nog te weten"}]}</script>
+<script>
+(function () {
+  var V;
+  try { V = JSON.parse(document.getElementById('vragen-data').textContent); } catch (e) { V = window.VRAGEN; }
+
+  var FASEKLEUR = { men: '#FF4FA8', fol: '#00A86B', ov: '#FFC400', lut: '#2337A8', pms: '#7A4FB5' };
+  var KOPINKT = { men: '#1A1F5C', fol: '#1A1F5C', ov: '#1A1F5C', lut: '#FAF6EC', pms: '#FAF6EC' };
+  var app = document.getElementById('app');
+  var CONCEPT = 'vragenlijst-concept';
+  var LAATST = 'vragenlijst-laatst-';
+
+  var staat = { naam: null, stap: 0, a: leeg() };
+  var STAPPEN = 1 + V.fasen.length + 2; // inleiding + fasen + in huis + breed
+
+  function leeg() {
+    var a = { fasen: {}, breed: {} };
+    V.fasen.forEach(function (f) { a.fasen[f.key] = { herken: '', punten: {}, helpt: '', nietDoen: '' }; });
+    V.breed.forEach(function (b) { a.breed[b.key] = ''; });
+    a.inHuis = { gebruik: [], merk: '', anders: '' };
+    return a;
+  }
+  function aanvul(a) {
+    var l = leeg();
+    a = a || l;
+    a.fasen = a.fasen || l.fasen; a.breed = a.breed || l.breed; a.inHuis = a.inHuis || l.inHuis;
+    return a;
+  }
+  function toon() { return V.tieners.indexOf(staat.naam) >= 0 ? 'tiener' : 'volwassen'; }
+  function T() { return V.toon[toon()]; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bewaarConcept() { try { localStorage.setItem(CONCEPT, JSON.stringify(staat)); } catch (e) {} }
+  function el(html) { app.innerHTML = html; window.scrollTo(0, 0); var h = app.querySelector('h2, h1, .vraag'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+
+  function chips(naam, opties, waarde, label) {
+    return '<div class="chips" role="group" aria-label="' + esc(label) + '">' + opties.map(function (o) {
+      return '<button type="button" class="chip" data-groep="' + esc(naam) + '" data-waarde="' + esc(o) + '" aria-pressed="' + (o === waarde) + '">' + esc(o) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function voortgang() {
+    var pct = Math.round((staat.stap / STAPPEN) * 100);
+    return '<div class="voortgang" aria-hidden="true"><i style="width:' + pct + '%"></i></div><div class="stap">Stap ' + staat.stap + ' van ' + STAPPEN + '</div>';
+  }
+
+  // ---- schermen ----
+
+  function startScherm() {
+    var concept = null;
+    try { concept = JSON.parse(localStorage.getItem(CONCEPT)); } catch (e) {}
+    el(
+      '<div class="kaart"><h2>Wie ben je?</h2><p class="sub">Kies je naam om te beginnen.</p>' +
+      '<div class="namen">' + V.namen.map(function (n) { return '<button type="button" class="naam" data-naam="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' +
+      (concept && concept.naam ? '<p class="klein" style="margin-top:16px">Op dit toestel staat nog een half ingevulde lijst van ' + esc(concept.naam) + '. Kies die naam om verder te gaan.</p>' : '') +
+      '</div>'
+    );
+    app.querySelectorAll('.naam').forEach(function (b) {
+      b.onclick = function () { kiesNaam(b.getAttribute('data-naam')); };
+    });
+  }
+
+  function kiesNaam(naam) {
+    var concept = null, laatst = null;
+    try { concept = JSON.parse(localStorage.getItem(CONCEPT)); } catch (e) {}
+    try { laatst = JSON.parse(localStorage.getItem(LAATST + naam)); } catch (e) {}
+    if (concept && concept.naam === naam) { staat = concept; staat.a = aanvul(staat.a); staat.stap = Math.max(1, staat.stap); }
+    else { staat = { naam: naam, stap: 1, a: aanvul(laatst), vorige: !!laatst }; }
+    bewaarConcept();
+    teken();
+  }
+
+  function inleiding() {
+    el(
+      voortgang() +
+      '<div class="kaart"><h2>Dag ' + esc(staat.naam) + '</h2>' +
+      '<p style="margin-top:10px">' + esc(V.inleiding[toon()]) + '</p>' +
+      '<p class="klein">Elke vraag is optioneel. Je kan altijd terug, en later opnieuw invullen: je nieuwe antwoorden vervangen dan de vorige.</p>' +
+      (staat.vorige ? '<div class="nota">Je vorige antwoorden van dit toestel staan al ingevuld. Pas aan wat veranderd is. <button type="button" class="chip" id="wis" style="margin-top:8px">Begin met een lege lijst</button></div>' : '') +
+      '<div class="knoppen"><button type="button" class="knop hoofd" id="verder">Begin</button><button type="button" class="knop" id="terug">Andere naam</button></div></div>'
+    );
+    document.getElementById('verder').onclick = function () { staat.stap = 2; bewaarConcept(); teken(); };
+    document.getElementById('terug').onclick = function () { try { localStorage.removeItem(CONCEPT); } catch (e) {} startScherm(); };
+    var wis = document.getElementById('wis');
+    if (wis) wis.onclick = function () { staat.a = leeg(); staat.vorige = false; bewaarConcept(); inleiding(); };
+  }
+
+  function fase(i) {
+    var f = V.fasen[i];
+    var fa = staat.a.fasen[f.key];
+    var punten = f.punten.map(function (p, j) {
+      return '<div class="punt"><p class="tekst">' + esc(p) + '</p>' + chips('p' + j, V.rasterOpties, fa.punten[j] || '', p) + '</div>';
+    }).join('');
+    el(
+      voortgang() +
+      '<div class="kaart" style="--fase:' + FASEKLEUR[f.key] + ';--kop-ink:' + KOPINKT[f.key] + '">' +
+      '<div class="kop"><h2>' + esc(f.titel) + '</h2>' + (f.sub ? '<p class="sub">' + esc(f.sub) + '</p>' : '') + '</div>' +
+      '<p>' + esc(f.beschrijving) + '</p>' +
+      '<p class="vraag" id="q-herken">Herken je dit?</p><p class="opt">' + esc(T().optioneel) + '</p>' +
+      chips('herken', V.herkenOpties, fa.herken, 'Herken je dit?') +
+      '<p class="vraag">' + esc(T().rasterUitleg) + '</p><p class="opt">' + esc(T().optioneel) + '. Tik nog eens om een keuze weg te halen.</p>' +
+      punten +
+      '<label class="vraag" for="helpt" style="display:block">' + esc(V.open.helpt) + '</label><p class="opt">' + esc(T().optioneel) + '</p>' +
+      '<textarea id="helpt">' + esc(fa.helpt) + '</textarea>' +
+      '<label class="vraag" for="nietDoen" style="display:block">' + esc(V.open.nietDoen) + '</label><p class="opt">' + esc(T().optioneel) + '</p>' +
+      '<textarea id="nietDoen">' + esc(fa.nietDoen) + '</textarea>' +
+      '<div class="knoppen"><button type="button" class="knop hoofd" id="verder">Volgende</button><button type="button" class="knop" id="terug">Vorige</button></div></div>'
+    );
+    app.querySelectorAll('.chip[data-groep]').forEach(function (b) {
+      b.onclick = function () {
+        var g = b.getAttribute('data-groep'), w = b.getAttribute('data-waarde');
+        var nieuw = b.getAttribute('aria-pressed') === 'true' ? '' : w;
+        if (g === 'herken') fa.herken = nieuw; else fa.punten[g.slice(1)] = nieuw;
+        b.parentNode.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b && nieuw !== '')); });
+        bewaarConcept();
+      };
+    });
+    ['helpt', 'nietDoen'].forEach(function (id) {
+      document.getElementById(id).oninput = function (e) { fa[id] = e.target.value; bewaarConcept(); };
+    });
+    document.getElementById('verder').onclick = function () { staat.stap++; bewaarConcept(); teken(); };
+    document.getElementById('terug').onclick = function () { staat.stap--; bewaarConcept(); teken(); };
+  }
+
+  function inHuis() {
+    var h = V.inHuis;
+    var ih = staat.a.inHuis;
+    var opties = '<div class="chips" role="group" aria-label="' + esc(h.gebruikVraag) + '">' + h.gebruikOpties.map(function (o) {
+      return '<button type="button" class="chip" data-gebruik="' + esc(o) + '" aria-pressed="' + (ih.gebruik.indexOf(o) >= 0) + '">' + esc(o) + '</button>';
+    }).join('') + '</div>';
+    el(
+      voortgang() +
+      '<div class="kaart" style="--fase:#FFC400;--kop-ink:#1A1F5C"><div class="kop"><h2>' + esc(h.titel) + '</h2></div>' +
+      '<p>' + esc(h.uitleg) + '</p>' +
+      '<p class="vraag">' + esc(h.gebruikVraag) + '</p><p class="opt">' + esc(T().optioneel) + '</p>' + opties +
+      '<label class="vraag" for="merk" style="display:block">' + esc(h.merkVraag) + '</label><p class="opt">' + esc(T().optioneel) + '</p>' +
+      '<textarea id="merk">' + esc(ih.merk) + '</textarea>' +
+      '<label class="vraag" for="anders" style="display:block">' + esc(h.andersVraag) + '</label><p class="opt">' + esc(T().optioneel) + '</p>' +
+      '<textarea id="anders">' + esc(ih.anders) + '</textarea>' +
+      '<div class="knoppen"><button type="button" class="knop hoofd" id="verder">Volgende</button><button type="button" class="knop" id="terug">Vorige</button></div></div>'
+    );
+    app.querySelectorAll('.chip[data-gebruik]').forEach(function (b) {
+      b.onclick = function () {
+        var o = b.getAttribute('data-gebruik');
+        var i = ih.gebruik.indexOf(o);
+        if (i >= 0) ih.gebruik.splice(i, 1); else ih.gebruik.push(o);
+        b.setAttribute('aria-pressed', String(i < 0));
+        bewaarConcept();
+      };
+    });
+    document.getElementById('merk').oninput = function (e) { ih.merk = e.target.value; bewaarConcept(); };
+    document.getElementById('anders').oninput = function (e) { ih.anders = e.target.value; bewaarConcept(); };
+    document.getElementById('verder').onclick = function () { staat.stap++; bewaarConcept(); teken(); };
+    document.getElementById('terug').onclick = function () { staat.stap--; bewaarConcept(); teken(); };
+  }
+
+  function breed() {
+    var velden = V.breed.map(function (b) {
+      return '<label class="vraag" for="b-' + b.key + '" style="display:block">' + esc(b.vraag) + '</label><p class="opt">' + esc(T().optioneel) + '</p>' +
+        '<textarea id="b-' + b.key + '">' + esc(staat.a.breed[b.key]) + '</textarea>';
+    }).join('');
+    el(
+      voortgang() +
+      '<div class="kaart"><div class="kop"><h2>Nog een paar vragen</h2><p class="sub">over alle dagen samen</p></div>' + velden +
+      '<p id="fout" class="fout" hidden></p>' +
+      '<div class="knoppen"><button type="button" class="knop hoofd" id="verstuur">' + esc(T().versturen) + '</button><button type="button" class="knop" id="terug">Vorige</button></div></div>'
+    );
+    V.breed.forEach(function (b) {
+      document.getElementById('b-' + b.key).oninput = function (e) { staat.a.breed[b.key] = e.target.value; bewaarConcept(); };
+    });
+    document.getElementById('terug').onclick = function () { staat.stap--; bewaarConcept(); teken(); };
+    document.getElementById('verstuur').onclick = verstuur;
+  }
+
+  function verstuur() {
+    var knop = document.getElementById('verstuur');
+    var fout = document.getElementById('fout');
+    knop.disabled = true; knop.textContent = 'Even geduld...'; fout.hidden = true;
+    var klaar = function () {
+      try {
+        localStorage.setItem(LAATST + staat.naam, JSON.stringify(staat.a));
+        localStorage.removeItem(CONCEPT);
+      } catch (e) {}
+      bedankt();
+    };
+    var mislukt = function () {
+      knop.disabled = false; knop.textContent = T().versturen;
+      fout.textContent = 'Versturen lukte niet. Je antwoorden staan nog op dit toestel; probeer straks opnieuw.';
+      fout.hidden = false;
+    };
+    if (window.VRAGENLIJST_API) {
+      // Pagina op GitHub: rechtstreeks naar de Sheet, zonder cookies en dus zonder Google-account.
+      fetch(window.VRAGENLIJST_API, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ naam: staat.naam, antwoorden: staat.a }),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j && j.ok) klaar(); else mislukt(); })
+        .catch(mislukt);
+    } else if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(klaar).withFailureHandler(mislukt).verstuur(staat.naam, staat.a);
+    } else {
+      // Voorbeeld op de laptop: niets versturen.
+      window.__verstuurd = { naam: staat.naam, antwoorden: staat.a };
+      setTimeout(klaar, 300);
+    }
+  }
+
+  function bedankt() {
+    var naam = staat.naam;
+    el(
+      '<div class="kaart"><h2>Dank je wel</h2><p style="margin-top:10px">' + esc(T().bedankt) + '</p>' +
+      '<p class="klein">Je antwoorden staan ook nog op dit toestel, zodat je ze later makkelijk kan aanpassen.</p>' +
+      '<div class="knoppen"><button type="button" class="knop" id="opnieuw">Opnieuw invullen</button><button type="button" class="knop" id="wisToestel">Wis mijn antwoorden van dit toestel</button></div>' +
+      '<p id="gewist" class="klein" hidden>Gewist van dit toestel.</p></div>'
+    );
+    document.getElementById('opnieuw').onclick = function () { kiesNaam(naam); };
+    document.getElementById('wisToestel').onclick = function () {
+      try { localStorage.removeItem(LAATST + naam); } catch (e) {}
+      document.getElementById('gewist').hidden = false;
+    };
+  }
+
+  function teken() {
+    if (!staat.naam) return startScherm();
+    if (staat.stap <= 1) return inleiding();
+    var i = staat.stap - 2;
+    if (i < V.fasen.length) return fase(i);
+    if (i === V.fasen.length) return inHuis();
+    return breed();
+  }
+
+  startScherm();
+})();
+</script>
+</body>
+</html>
