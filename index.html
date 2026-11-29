@@ -325,7 +325,11 @@
     return breed();
   }
 
-  startScherm();
+  // Persoonlijke link (?naam=Amber): meteen naar haar inleiding. Anders: naam kiezen.
+  var gevraagd = null;
+  try { gevraagd = new URLSearchParams(location.search).get('naam'); } catch (e) {}
+  var gekend = gevraagd && V.namen.filter(function (n) { return n.toLowerCase() === gevraagd.toLowerCase(); })[0];
+  if (gekend) kiesNaam(gekend); else startScherm();
 })();
 </script>
 </body>
