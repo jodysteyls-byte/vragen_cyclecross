@@ -102,7 +102,9 @@
   var LAATST = 'vragenlijst-laatst-';
 
   var staat = { naam: null, stap: 0, a: leeg() };
-  var STAPPEN = 1 + V.fasen.length + 2; // inleiding + fasen + in huis + breed
+  // De stap "In huis" krijgt enkel een volwassene; tieners slaan ze over.
+  function heeftInHuis() { return V.tieners.indexOf(staat.naam) < 0; }
+  function stappen() { return 1 + V.fasen.length + (heeftInHuis() ? 1 : 0) + 1; } // inleiding + fasen + in huis + breed
 
   function leeg() {
     var a = { fasen: {}, breed: {} };
@@ -130,8 +132,9 @@
   }
 
   function voortgang() {
-    var pct = Math.round((staat.stap / STAPPEN) * 100);
-    return '<div class="voortgang" aria-hidden="true"><i style="width:' + pct + '%"></i></div><div class="stap">Stap ' + staat.stap + ' van ' + STAPPEN + '</div>';
+    var totaal = stappen();
+    var pct = Math.round((staat.stap / totaal) * 100);
+    return '<div class="voortgang" aria-hidden="true"><i style="width:' + pct + '%"></i></div><div class="stap">Stap ' + staat.stap + ' van ' + totaal + '</div>';
   }
 
   // ---- schermen ----
@@ -318,7 +321,7 @@
     if (staat.stap <= 1) return inleiding();
     var i = staat.stap - 2;
     if (i < V.fasen.length) return fase(i);
-    if (i === V.fasen.length) return inHuis();
+    if (i === V.fasen.length && heeftInHuis()) return inHuis();
     return breed();
   }
 
